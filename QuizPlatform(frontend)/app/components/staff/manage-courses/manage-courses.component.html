@@ -1,0 +1,24 @@
+<div class="list-container">
+    <h3>My Courses</h3>
+    <div *ngIf="message" class="alert">{{message}}</div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Course Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let course of courses">
+                <td>{{course.courseId}}</td>
+                <td>{{course.coursename || course.courseName}}</td>
+                <td>
+                    <button (click)="deleteCourse(course.courseId)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="courses.length === 0 && !loading">No courses found.</div>
+</div>

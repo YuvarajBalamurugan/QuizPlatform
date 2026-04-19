@@ -1,0 +1,29 @@
+<div class="quiz-container">
+    <div *ngIf="loading">Loading...</div>
+
+    <div *ngIf="!loading && !quizFinished && currentQuestion">
+        <div class="quiz-header">
+            <h3>Question</h3>
+            <div class="timer" [class.warning]="timeRemaining < 60">
+                Time Remaining: {{ formatTime(timeRemaining) }}
+            </div>
+        </div>
+        <p class="question-text">{{currentQuestion.questionname}}</p>
+
+        <div class="options">
+            <div *ngFor="let opt of currentQuestion.options" class="option-item">
+                <label>
+                    <input type="radio" name="option" [value]="opt" [(ngModel)]="selectedOption">
+                    {{opt}}
+                </label>
+            </div>
+        </div>
+
+        <button (click)="submitAnswer()" [disabled]="!selectedOption">Submit Answer</button>
+    </div>
+
+    <div *ngIf="quizFinished" class="finished">
+        <h3>{{message}}</h3>
+        <p>Please check your results in the "My Results" section.</p>
+    </div>
+</div>

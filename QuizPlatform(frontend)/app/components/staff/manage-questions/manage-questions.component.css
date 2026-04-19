@@ -1,0 +1,32 @@
+.questions-list {
+    margin-top: 20px;
+}
+
+.question-card {
+    border: 1px solid #eee;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.inline-edit-form {
+    border: 1px dashed #1976d2;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: #f0f7ff;
+}
+
+.option-list {
+    margin: 10px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.option-list li {
+    padding: 5px 0;
+    font-size: 0.9rem;
+    color: #555;
+}

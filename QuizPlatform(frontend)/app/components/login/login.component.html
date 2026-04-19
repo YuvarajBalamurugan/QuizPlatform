@@ -1,0 +1,66 @@
+<div class="login-container">
+  <div *ngIf="!showForgotPassword">
+    <h2>Quiz System Login</h2>
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" [(ngModel)]="loginRequest.username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" [(ngModel)]="loginRequest.password" required>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="!loginForm.form.valid || loading">
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+        <a href="javascript:void(0)" (click)="toggleForgotPassword()">Forgot Password?</a>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="showForgotPassword">
+    <h2>Reset Password</h2>
+    <form (ngSubmit)="resetPassword()" #forgotForm="ngForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="fUsername" [(ngModel)]="forgotPasswordRequest.username" (blur)="onUsernameBlur()"
+          required placeholder="Enter username and tab out">
+      </div>
+
+      <div class="form-group" *ngIf="secretQuestion">
+        <label>Secret Question</label>
+        <input type="text" [value]="secretQuestion" readonly class="readonly-input">
+      </div>
+
+      <div class="form-group" *ngIf="secretQuestion && secretQuestion !== 'User not found or question not set'">
+        <label>Secret Answer</label>
+        <input type="text" name="secretAnswer" [(ngModel)]="forgotPasswordRequest.secretAnswer" required>
+      </div>
+
+      <div class="form-group" *ngIf="secretQuestion && secretQuestion !== 'User not found or question not set'">
+        <label>New Password</label>
+        <input type="password" name="newPassword" [(ngModel)]="forgotPasswordRequest.newPassword" required>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="!forgotForm.form.valid || loading || !secretQuestion">
+          {{ loading ? 'Resetting...' : 'Reset Password' }}
+        </button>
+        <button type="button" (click)="toggleForgotPassword()" class="secondary">Back to Login</button>
+      </div>
+    </form>
+  </div>
+</div>

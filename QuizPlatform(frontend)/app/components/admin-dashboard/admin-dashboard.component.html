@@ -1,0 +1,12 @@
+<div class="dashboard-container">
+    <h1>Admin Dashboard</h1>
+    <nav class="dashboard-nav">
+        <button (click)="showList()" [class.active]="currentView === 'list'">Manage Staff</button>
+        <button (click)="showCreate()" [class.active]="currentView === 'create'">Create Staff</button>
+    </nav>
+
+    <div class="content-area">
+        <app-manage-staff *ngIf="currentView === 'list'"></app-manage-staff>
+        <app-create-staff *ngIf="currentView === 'create'"></app-create-staff>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<header class="app-header">
+  <div class="header-content">
+    <h1>Quiz and Assessment Platform</h1>
+    <div *ngIf="isLoggedIn()" class="user-nav">
+      <a routerLink="/change-password" class="nav-link">Change Password</a>
+      <button (click)="logout()" class="logout-btn">Logout</button>
+    </div>
+  </div>
+</header>
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>

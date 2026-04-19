@@ -1,0 +1,110 @@
+<div class="container">
+    <div *ngIf="viewState === 'list'">
+        <h3>Manage Quizzes</h3>
+
+        <div class="form-group">
+            <label>Select Course:</label>
+            <select [(ngModel)]="selectedCourseId" (change)="onCourseSelect()">
+                <option [ngValue]="null">-- Select Course --</option>
+                <option *ngFor="let course of courses" [ngValue]="course.courseId">
+                    {{course.coursename || course.courseName}}
+                </option>
+            </select>
+        </div>
+
+        <div *ngIf="message" class="alert">{{message}}</div>
+
+        <table class="data-table" *ngIf="quizzes.length > 0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Duration (min)</th>
+                    <th>Total Marks</th>
+                    <th>Published</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let quiz of quizzes">
+                    <td>{{quiz.title}}</td>
+                    <td>{{quiz.duration}}</td>
+                    <td>{{quiz.totalMarks}}</td>
+                    <td>{{quiz.published ? 'Yes' : 'No'}}</td>
+                    <td>
+                        <button (click)="manageQuestions(quiz.quizId)">Questions</button>
+                        <button (click)="addQuestion(quiz.quizId)">Add Question</button>
+                        <button (click)="editQuiz(quiz)">Edit</button>
+                        <button (click)="viewResults(quiz.quizId)">Results</button>
+                        <button *ngIf="!quiz.published" (click)="publish(quiz.quizId)">Publish</button>
+                        <button (click)="deleteQuiz(quiz.quizId)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div *ngIf="selectedCourseId && quizzes.length === 0 && !loading">No quizzes found for this course.</div>
+
+        <div *ngIf="editingQuiz" class="edit-modal">
+            <h4>Edit Quiz: {{editingQuiz.title}}</h4>
+            <div class="form-group">
+                <label>Title:</label>
+                <input type="text" [(ngModel)]="editModel.title">
+            </div>
+            <div class="form-group">
+                <label>Duration (min):</label>
+                <input type="number" [(ngModel)]="editModel.duration">
+            </div>
+            <div class="form-group">
+                <label>Total Marks:</label>
+                <input type="number" [(ngModel)]="editModel.totalMarks">
+            </div>
+            <button (click)="saveQuiz()">Save Changes</button>
+            <button (click)="cancelEdit()">Cancel</button>
+        </div>
+    </div>
+
+    <div *ngIf="viewState === 'questions' && selectedQuizId">
+        <button (click)="backToList()">Back to Quizzes</button>
+        <app-manage-questions [quizId]="selectedQuizId"></app-manage-questions>
+    </div>
+
+    <div *ngIf="viewState === 'add-question' && selectedQuizId">
+        <button (click)="backToList()">Back to Quizzes</button>
+        <app-create-question [quizId]="selectedQuizId"></app-create-question>
+    </div>
+
+    <div *ngIf="viewState === 'results' && selectedQuizId">
+        <button (click)="backToList()">Back to Quizzes</button>
+        <h3>Results for Quiz ID: {{selectedQuizId}}</h3>
+
+        <div class="search-bar" style="margin-bottom: 15px;">
+            <input type="text" [(ngModel)]="searchTerm" (input)="filterResults()"
+                placeholder="Search by Student ID or Username...">
+        </div>
+
+        <table class="data-table" *ngIf="filteredResults.length > 0">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Username</th>
+                    <th>Quiz Name</th>
+                    <th>Score</th>
+                    <th>Correct</th>
+                    <th>Attended</th>
+                    <th>Overall</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let res of filteredResults">
+                    <td>{{res.userId}}</td>
+                    <td>{{res.userName}}</td>
+                    <td>{{res.quizName}}</td>
+                    <td>{{res.score}}</td>
+                    <td>{{res.correctCount}}</td>
+                    <td>{{res.attendedQuestions}}</td>
+                    <td>{{res.overallQuestions}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div *ngIf="filteredResults.length === 0 && !loading">No results found yet.</div>
+    </div>
+</div>

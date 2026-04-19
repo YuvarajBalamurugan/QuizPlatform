@@ -1,0 +1,26 @@
+<div class="results-container">
+    <h3>My Quiz Results</h3>
+    <table class="data-table" *ngIf="results.length > 0">
+        <thead>
+            <tr>
+                <th>Quiz ID</th>
+                <th>Quiz Name</th>
+                <th>Score</th>
+                <th>Overall</th>
+                <th>Attended</th>
+                <th>Correct</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let res of results">
+                <td>{{res.quizId}}</td>
+                <td>{{res.quizName}}</td>
+                <td>{{res.score}}</td>
+                <td>{{res.overallQuestions}}</td>
+                <td>{{res.attendedQuestions}}</td>
+                <td>{{res.correctCount}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="results.length === 0 && !loading">No results found.</div>
+</div>

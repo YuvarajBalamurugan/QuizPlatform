@@ -1,0 +1,46 @@
+<div class="questions-list">
+    <h4>Questions for Quiz ID: {{quizId}}</h4>
+    <div *ngIf="message" class="alert">{{message}}</div>
+
+    <div *ngFor="let q of questions" class="question-card">
+        <div><strong>Q: {{q.questionText}}</strong> ({{q.point}} pts)</div>
+        <div><em>Correct: {{q.correctAnswer}} | Difficulty: {{q.difficultyLevel}}</em></div>
+        <div>Options: {{q.options.join(', ')}}</div>
+        <button (click)="editQuestion(q)">Edit</button>
+        <button (click)="deleteQuestion(q.questionId)">Delete</button>
+    </div>
+
+    <div *ngIf="editingQuestion" class="edit-modal">
+        <h4>Edit Question</h4>
+        <div class="form-group">
+            <label>Question Text:</label>
+            <input type="text" [(ngModel)]="editModel.questionText">
+        </div>
+        <div class="form-group">
+            <label>Correct Answer:</label>
+            <input type="text" [(ngModel)]="editModel.correctAnswer">
+        </div>
+        <div class="form-group">
+            <label>Points:</label>
+            <input type="number" [(ngModel)]="editModel.point">
+        </div>
+        <div class="form-group">
+            <label>Difficulty:</label>
+            <select [(ngModel)]="editModel.difficultyLevel">
+                <option value="EASY">EASY</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HARD">HARD</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Options:</label>
+            <div *ngFor="let opt of editModel.options; let i = index; trackBy: trackByFn">
+                <input type="text" [(ngModel)]="editModel.options[i]">
+            </div>
+        </div>
+        <button (click)="saveQuestion()">Save Changes</button>
+        <button (click)="cancelEdit()">Cancel</button>
+    </div>
+
+    <div *ngIf="questions.length === 0 && !loading">No questions added yet.</div>
+</div>

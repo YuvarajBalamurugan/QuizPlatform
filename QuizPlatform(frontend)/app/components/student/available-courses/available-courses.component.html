@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="section">
+        <h3>Enroll in New Course</h3>
+        <div class="search-bar">
+            <input type="number" [(ngModel)]="searchCourseId" placeholder="Enter Course ID">
+            <button (click)="searchCourse()">Search</button>
+        </div>
+        <div *ngIf="message" class="alert">{{message}}</div>
+
+        <div *ngIf="searched" class="search-results">
+            <div *ngIf="searchResult" class="course-card">
+                <h4>{{ searchResult.coursename || searchResult.courseName }}</h4>
+                <p>ID: {{ searchResult.courseId }}</p>
+                <button (click)="enroll(searchResult.courseId)" [disabled]="isEnrolled(searchResult.courseId)"
+                    class="enroll-btn">
+                    {{ isEnrolled(searchResult.courseId) ? 'Already Enrolled' : 'Enroll Now' }}
+                </button>
+            </div>
+            <p *ngIf="!searchResult" class="error-text">No course found with ID {{ searchCourseId }}</p>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="section my-courses">
+        <h3>My Enrolled Courses</h3>
+        <ul>
+            <li *ngFor="let course of enrolledCourses">
+                {{course.coursename || course.courseName}}
+                <button (click)="viewQuizzes(course.courseId)">View Quizzes</button>
+            </li>
+        </ul>
+        <p *ngIf="enrolledCourses.length === 0">You are not enrolled in any courses yet.</p>
+    </div>
+
+    <div class="section" *ngIf="selectedCourseId">
+        <h3>Quizzes for Selected Course</h3>
+        <div *ngIf="selectedCourseQuizzes.length === 0">No published quizzes available.</div>
+        <ul>
+            <li *ngFor="let quiz of selectedCourseQuizzes">
+                <strong>{{quiz.title}}</strong> ({{quiz.duration}} mins, {{quiz.totalMarks}} marks)
+                <button (click)="takeQuiz(quiz.quizId)">Take Quiz</button>
+            </li>
+        </ul>
+    </div>
+</div>

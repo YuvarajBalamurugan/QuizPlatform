@@ -1,0 +1,12 @@
+<div class="form-container">
+    <h3>Create New Course</h3>
+    <form (ngSubmit)="onSubmit()" #courseForm="ngForm">
+        <div class="form-group">
+            <label>Course Name</label>
+            <input type="text" [(ngModel)]="courseRequest.courseName" name="courseName" required>
+        </div>
+        <button type="submit" [disabled]="!courseForm.form.valid">Create Course</button>
+    </form>
+    <div *ngIf="message" class="success">{{message}}</div>
+    <div *ngIf="error" class="error">{{error}}</div>
+</div>

@@ -1,0 +1,24 @@
+<div class="form-container">
+    <h3>Create New Student</h3>
+    <form (ngSubmit)="onSubmit()" #studentForm="ngForm">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" [(ngModel)]="studentRequest.username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="studentRequest.password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label>Secret Question</label>
+            <input type="text" [(ngModel)]="studentRequest.secretQuestion" name="secretQuestion" required>
+        </div>
+        <div class="form-group">
+            <label>Secret Answer</label>
+            <input type="text" [(ngModel)]="studentRequest.secretAnswer" name="secretAnswer" required>
+        </div>
+        <button type="submit" [disabled]="!studentForm.form.valid">Create Student</button>
+    </form>
+    <div *ngIf="message" class="success">{{message}}</div>
+    <div *ngIf="error" class="error">{{error}}</div>
+</div>

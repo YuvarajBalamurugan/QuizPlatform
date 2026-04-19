@@ -1,0 +1,27 @@
+<div class="list-container">
+    <h3>Manage Students</h3>
+    <div *ngIf="message" class="alert">{{message}}</div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Active</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of students">
+                <td>{{ student.studentid}}</td>
+                <td>{{ student.studentname }}</td>
+                <td>{{ student.active ? 'Yes' : 'No' }}</td>
+                <td>
+                    <button (click)="activate(student.studentid)">Activate</button>
+                    <button (click)="deactivate(student.studentid)">Deactivate</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="students.length === 0 && !loading">No students found.</div>
+</div>

@@ -1,0 +1,28 @@
+<div class="staff-list-container">
+    <h3>Staff Management</h3>
+
+    <div *ngIf="message" class="alert">{{message}}</div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let staff of staffList">
+                <td>{{ staff.id }}</td>
+                <td>{{ staff.username}}</td>
+                <td>{{ staff.role }}</td>
+                <td>
+                    <button (click)="activate(staff.id)">Activate</button>
+                    <button (click)="deactivate(staff.id)">Deactivate</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>

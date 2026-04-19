@@ -1,0 +1,36 @@
+<div class="dashboard-container">
+    <h1>Staff Dashboard</h1>
+
+    <nav class="main-nav">
+        <button (click)="setView('students')" [class.active]="currentView === 'students'">Students</button>
+        <button (click)="setView('courses')" [class.active]="currentView === 'courses'">Courses</button>
+        <button (click)="setView('quizzes')" [class.active]="currentView === 'quizzes'">Quizzes & Questions</button>
+    </nav>
+
+    <div class="sub-nav">
+        <button (click)="setSubView('list')" [class.active]="subView === 'list'">Manage</button>
+        <button (click)="setSubView('create')" [class.active]="subView === 'create'">Create New</button>
+    </div>
+
+    <div class="content-area">
+
+        <!-- Students Section -->
+        <ng-container *ngIf="currentView === 'students'">
+            <app-manage-students *ngIf="subView === 'list'"></app-manage-students>
+            <app-create-student *ngIf="subView === 'create'"></app-create-student>
+        </ng-container>
+
+        <!-- Courses Section -->
+        <ng-container *ngIf="currentView === 'courses'">
+            <app-manage-courses *ngIf="subView === 'list'"></app-manage-courses>
+            <app-create-course *ngIf="subView === 'create'"></app-create-course>
+        </ng-container>
+
+        <!-- Quizzes Section -->
+        <ng-container *ngIf="currentView === 'quizzes'">
+            <app-manage-quizzes *ngIf="subView === 'list'"></app-manage-quizzes>
+            <app-create-quiz *ngIf="subView === 'create'"></app-create-quiz>
+        </ng-container>
+
+    </div>
+</div>
